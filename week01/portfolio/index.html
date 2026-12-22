@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>레몬여왕 | 자기소개</title>
+  <meta name="description" content="서울여대 정보보호학과 학생 레몬여왕의 자기소개 페이지">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 바로가기</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="logo" href="#about">레몬여왕</a>
+      <nav aria-label="주요 메뉴">
+        <a href="#about">소개</a>
+        <a href="#interests">관심사</a>
+        <a href="#projects">프로젝트</a>
+        <a href="#contact">연락</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="about" class="hero wrap">
+      <div>
+        <p class="who">서울여자대학교 정보보호학과</p>
+        <h1>레몬을 받으면<br>레모네이드를 만드는<br>레몬여왕입니다</h1>
+        <p class="lead">보안을 전공하면서 AI와 함께 웹을 만드는 법을 배우고 있어요.</p>
+        <a class="button" href="#projects">프로젝트 보기</a>
+      </div>
+      <!-- 장식 그림이라 화면 낭독기는 건너뛴다 -->
+      <svg class="slice" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="96" fill="#f97316"/>
+        <circle cx="100" cy="100" r="86" fill="#fff7ed"/>
+        <g fill="#fdba74">
+          <path id="seg" d="M100 92 L76 34 Q100 14 124 34 Z"/>
+          <use href="#seg" transform="rotate(60 100 100)"/>
+          <use href="#seg" transform="rotate(120 100 100)"/>
+          <use href="#seg" transform="rotate(180 100 100)"/>
+          <use href="#seg" transform="rotate(240 100 100)"/>
+          <use href="#seg" transform="rotate(300 100 100)"/>
+        </g>
+      </svg>
+    </section>
+
+    <section id="interests" class="wrap">
+      <h2>관심사</h2>
+      <ul class="cards three">
+        <li class="card">
+          <h3>정보보호</h3>
+          <p>전공으로 배우고 있어요. 서비스를 만들 때 개인정보를 어디까지 받아도 되는지부터 생각합니다.</p>
+        </li>
+        <li class="card">
+          <h3>웹 개발</h3>
+          <p>HTML, CSS, JavaScript로 화면을 만들고, 배포해서 다른 사람이 열어 볼 수 있게 합니다.</p>
+        </li>
+        <li class="card">
+          <h3>AI 활용</h3>
+          <p>AI에게 만들 것을 설명하고, 나온 결과를 직접 확인하며 고치는 방법을 익히고 있어요.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="projects" class="wrap">
+      <h2>프로젝트</h2>
+      <div class="cards two">
+        <a class="card link-card" href="#project-guru1">
+          <h3>학교 홈페이지 다시 만들기</h3>
+          <p>GURU1에서 4명이 한 팀으로 만든 웹사이트입니다.</p>
+          <span class="more">자세히 보기</span>
+        </a>
+        <a class="card link-card" href="#project-page">
+          <h3>지금 보고 있는 이 페이지</h3>
+          <p>GURU2 1주차에 AI와 함께 만든 자기소개 페이지입니다.</p>
+          <span class="more">자세히 보기</span>
+        </a>
+      </div>
+
+      <article id="project-guru1" class="detail" tabindex="-1">
+        <h3>학교 홈페이지 다시 만들기</h3>
+        <dl>
+          <dt>무엇을</dt><dd>서울여대 메인, 바롬인성교육원, 종합정보시스템 화면을 웹페이지로 옮겼습니다.</dd>
+          <dt>어떻게</dt><dd>HTML, CSS, JavaScript로 만들었고 4명이 팀으로 진행했습니다.</dd>
+        </dl>
+      </article>
+
+      <article id="project-page" class="detail" tabindex="-1">
+        <h3>지금 보고 있는 이 페이지</h3>
+        <dl>
+          <dt>무엇을</dt><dd>처음 보는 사람이 제가 누구인지 바로 알 수 있는 한 장짜리 소개 페이지입니다.</dd>
+          <dt>어떻게</dt><dd>AI로 초안을 만들고 메뉴, 링크, 모바일 화면을 확인하며 고쳤습니다.</dd>
+        </dl>
+      </article>
+    </section>
+
+    <section id="contact" class="wrap contact">
+      <h2>연락</h2>
+      <p>코드와 활동은 GitHub에서 볼 수 있어요.</p>
+      <a class="button" href="https://github.com/zizzeun" target="_blank" rel="noopener">GitHub 프로필 열기</a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>When life gives you lemons, make lemonade.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

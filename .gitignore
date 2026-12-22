@@ -1,0 +1,15 @@
+# 강의자료와 팀원 정보가 들어가는 보고서, 개인 기록은 올리지 않는다
+*.pdf
+*.hwp
+*.hwpx
+활동시간.md
+
+# 비밀값, 자동 생성 파일
+.env
+.env.*
+node_modules/
+.next/
+.vercel/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db

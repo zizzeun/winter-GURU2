@@ -1,0 +1,100 @@
+/* 자주 쓰는 색을 한곳에 모아 둔다. 여기만 바꾸면 전체 색이 바뀐다. */
+:root {
+  --ink: #292018;
+  --soft: #6b5c50;
+  --orange: #f97316;
+  --orange-dark: #c2410c; /* 글자와 버튼용. 흰 배경에서도 잘 읽히는 진한 오렌지 */
+  --tint: #fff7ed;
+  --line: #f1dfce;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  word-break: keep-all;      /* 한국어 단어가 중간에서 끊기지 않게 */
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; }
+
+/* 상단 메뉴가 고정돼 있어서, 이동했을 때 제목이 메뉴에 가리지 않게 띄운다 */
+section, article { scroll-margin-top: 80px; }
+
+:focus-visible { outline: 3px solid var(--orange-dark); outline-offset: 3px; border-radius: 4px; }
+.detail:focus { outline: none; }
+
+.wrap { width: 100%; max-width: 1000px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 20; background: #fff; padding: 8px 16px; }
+
+/* 상단 메뉴 */
+.top { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
+.top-row { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+.logo { font-weight: 800; text-decoration: none; }
+nav { display: flex; gap: 4px; }
+nav a { padding: 10px 12px; border-radius: 8px; color: var(--soft); text-decoration: none; }
+nav a:hover { background: var(--tint); }
+nav a.current { color: var(--orange-dark); font-weight: 700; }
+
+/* 소개 */
+.hero { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: center; padding-top: 88px; padding-bottom: 88px; }
+.who { color: var(--orange-dark); font-weight: 700; }
+h1 { margin: 12px 0 20px; font-size: clamp(32px, 5.4vw, 54px); line-height: 1.25; letter-spacing: -0.02em; }
+.lead { margin-bottom: 32px; color: var(--soft); font-size: 19px; }
+.slice { width: 100%; max-width: 300px; justify-self: center; }
+
+.button { display: inline-block; padding: 14px 24px; border-radius: 12px; background: var(--orange-dark); color: #fff; font-weight: 700; text-decoration: none; }
+.button:hover { background: #9a3412; }
+
+/* 관심사와 프로젝트 */
+#interests, #projects { padding-top: 56px; padding-bottom: 56px; }
+h2 { margin-bottom: 24px; font-size: 30px; letter-spacing: -0.01em; }
+h3 { font-size: 20px; }
+.cards { display: grid; gap: 20px; }
+.three { grid-template-columns: repeat(3, 1fr); }
+.two { grid-template-columns: repeat(2, 1fr); }
+.card { padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.card p { margin-top: 8px; color: var(--soft); }
+.link-card { display: block; background: var(--tint); text-decoration: none; transition: border-color 0.15s; }
+.link-card:hover { border-color: var(--orange); }
+.more { display: inline-block; margin-top: 16px; color: var(--orange-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+.detail { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); }
+dl { display: grid; grid-template-columns: 80px 1fr; gap: 10px 16px; margin-top: 16px; }
+dt { color: var(--orange-dark); font-weight: 700; }
+
+/* 연락 */
+.contact { padding-top: 56px; padding-bottom: 88px; }
+.contact p { margin-bottom: 24px; color: var(--soft); }
+
+footer { padding-top: 24px; padding-bottom: 40px; color: var(--soft); font-size: 15px; }
+
+/* 휴대폰: 카드를 한 줄에 하나씩 쌓는다 */
+@media (max-width: 700px) {
+  .wrap { padding-left: 20px; padding-right: 20px; }
+  .top-row { flex-wrap: wrap; padding-top: 10px; padding-bottom: 6px; }
+  nav { width: 100%; justify-content: space-between; margin: 0 -10px; width: calc(100% + 20px); }
+  nav a { padding: 10px; }
+  section, article { scroll-margin-top: 112px; }
+  .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 48px; padding-bottom: 48px; }
+  .slice { max-width: 180px; justify-self: start; }
+  .three, .two { grid-template-columns: 1fr; }
+  dl { grid-template-columns: 1fr; gap: 2px; }
+  dd { margin-bottom: 12px; }
+}
+
+/* 움직임을 줄여 달라고 설정한 사람에게는 부드러운 스크롤을 끈다 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
