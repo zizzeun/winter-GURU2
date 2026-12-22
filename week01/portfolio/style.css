@@ -4,6 +4,7 @@
   --soft: #6b5c50;
   --orange: #f97316;
   --orange-dark: #c2410c; /* 글자와 버튼용. 흰 배경에서도 잘 읽히는 진한 오렌지 */
+  --lemon: #fde047;
   --tint: #fff7ed;
   --line: #f1dfce;
 }
@@ -49,21 +50,43 @@ nav a.current { color: var(--orange-dark); font-weight: 700; }
 
 /* 소개 */
 .hero { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: center; padding-top: 88px; padding-bottom: 88px; }
-.who { color: var(--orange-dark); font-weight: 700; }
-h1 { margin: 12px 0 20px; font-size: clamp(32px, 5.4vw, 54px); line-height: 1.25; letter-spacing: -0.02em; }
+h1 { font-size: clamp(42px, 5.6vw, 68px); font-weight: 800; line-height: 1.08; letter-spacing: -0.035em; overflow-wrap: normal; }
+h1 em { display: block; color: var(--orange-dark); font-style: normal; }
+.hook { margin: 28px 0 12px; font-size: clamp(23px, 3vw, 30px); font-weight: 800; line-height: 1.4; }
+.hook mark { display: inline-block; }
+
+/* 강조: 형광펜처럼 글자 아래쪽만 칠한다. 꼭 기억할 문장에만 쓴다 */
+mark { background: linear-gradient(transparent 58%, var(--lemon) 58%); color: var(--ink); font-weight: 700; }
 .lead { margin-bottom: 32px; color: var(--soft); font-size: 19px; }
+.lead strong { color: var(--ink); }
 .slice { width: 100%; max-width: 300px; justify-self: center; }
 
 .button { display: inline-block; padding: 14px 24px; border-radius: 12px; background: var(--orange-dark); color: #fff; font-weight: 700; text-decoration: none; }
 .button:hover { background: #9a3412; }
 
+/* 숫자와 핵심 사실: 훑어보는 사람이 가장 먼저 읽는 곳 */
+.facts, .numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.facts { margin-bottom: 32px; }
+.facts li { padding-top: 20px; border-top: 3px solid var(--ink); }
+.facts strong, .numbers strong { display: block; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+.facts strong { font-size: 38px; }
+.facts span, .numbers span { display: block; margin-top: 6px; color: var(--soft); }
+.numbers { margin: 20px 0 28px; }
+.numbers li { padding: 20px 24px; border-radius: 16px; background: var(--tint); }
+.numbers strong { color: var(--orange-dark); font-size: 30px; }
+
 /* 본문 섹션 공통 */
 main > section:not(.hero) { padding-top: 56px; padding-bottom: 56px; }
-h2 { margin-bottom: 24px; font-size: 30px; letter-spacing: -0.01em; }
+h2 { margin-bottom: 28px; font-size: clamp(30px, 4vw, 40px); font-weight: 800; line-height: 1.3; letter-spacing: -0.025em; }
 h3 { font-size: 20px; }
 .sub { margin: 48px 0 20px; }
 .intro { max-width: 760px; margin-bottom: 24px; font-size: 19px; }
-blockquote { margin: 0 0 24px; padding: 4px 0 4px 20px; border-left: 4px solid var(--orange); font-size: 24px; font-weight: 700; line-height: 1.5; }
+.banner { margin-bottom: 40px; padding: 56px; border-radius: 24px; background: var(--orange-dark); color: #fff; }
+.banner p { max-width: 720px; }
+blockquote { margin: 0 0 24px; color: var(--lemon); font-size: 24px; font-weight: 700; line-height: 1.5; }
+.invite { margin-bottom: 36px; font-size: clamp(24px, 3.4vw, 34px); font-weight: 800; line-height: 1.5; letter-spacing: -0.02em; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { padding: 4px 16px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 700; }
 .cards { display: grid; gap: 20px; }
 .three { grid-template-columns: repeat(3, 1fr); }
 .two { grid-template-columns: repeat(2, 1fr); }
@@ -71,6 +94,12 @@ blockquote { margin: 0 0 24px; padding: 4px 0 4px 20px; border-left: 4px solid v
 .card p { margin-top: 8px; color: var(--soft); }
 .link-card { display: block; background: var(--tint); text-decoration: none; transition: border-color 0.15s; }
 .link-card:hover { border-color: var(--orange); }
+/* 대표 프로젝트만 진한 색으로 채워 다른 카드보다 먼저 보이게 한다 */
+.main-card { grid-column: 1 / -1; background: var(--orange-dark); color: #fff; }
+.main-card h3 { margin-top: 12px; font-size: 30px; }
+.main-card p, .main-card .more { color: #fff; }
+.tag { display: inline-block; padding: 4px 12px; border-radius: 99px; background: var(--lemon); color: var(--ink); font-size: 15px; font-weight: 700; }
+#projects .cards { grid-template-columns: repeat(2, 1fr); }
 .more { display: inline-block; margin-top: 16px; color: var(--orange-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 
 .detail { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); }
@@ -98,7 +127,13 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--soft); font-size:
   section, article { scroll-margin-top: 112px; }
   .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 48px; padding-bottom: 48px; }
   .slice { max-width: 180px; justify-self: start; }
-  .three, .two { grid-template-columns: 1fr; }
+  .three, .two, #projects .cards, .numbers { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: 1fr; gap: 16px; }
+  .facts li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 14px; }
+  .facts strong { font-size: 28px; }
+  .facts span { margin-top: 0; text-align: right; }
+  .main-card h3 { font-size: 24px; }
+  .banner { padding: 32px 24px; }
   blockquote { font-size: 20px; }
   dl { grid-template-columns: 1fr; gap: 2px; }
   dd { margin-bottom: 12px; }
