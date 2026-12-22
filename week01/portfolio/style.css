@@ -58,7 +58,7 @@ h1 { margin: 12px 0 20px; font-size: clamp(32px, 5.4vw, 54px); line-height: 1.25
 .button:hover { background: #9a3412; }
 
 /* 관심사와 프로젝트 */
-#interests, #projects { padding-top: 56px; padding-bottom: 56px; }
+#team, #interests, #projects { padding-top: 56px; padding-bottom: 56px; }
 h2 { margin-bottom: 24px; font-size: 30px; letter-spacing: -0.01em; }
 h3 { font-size: 20px; }
 .cards { display: grid; gap: 20px; }
@@ -73,6 +73,12 @@ h3 { font-size: 20px; }
 .detail { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); }
 dl { display: grid; grid-template-columns: 80px 1fr; gap: 10px 16px; margin-top: 16px; }
 dt { color: var(--orange-dark); font-weight: 700; }
+
+/* 팀원에게: 한 줄에 항목 하나 */
+.team-list { display: block; margin-top: 0; border-top: 1px solid var(--line); }
+.team-list div { display: grid; grid-template-columns: 160px 1fr; gap: 4px 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.team-list div[hidden] { display: none; }
+.team-list dd { margin: 0; font-size: 19px; }
 
 /* 연락 */
 .contact { padding-top: 56px; padding-bottom: 88px; }
@@ -92,6 +98,7 @@ footer { padding-top: 24px; padding-bottom: 40px; color: var(--soft); font-size:
   .three, .two { grid-template-columns: 1fr; }
   dl { grid-template-columns: 1fr; gap: 2px; }
   dd { margin-bottom: 12px; }
+  .team-list div { grid-template-columns: 1fr; }
 }
 
 /* 움직임을 줄여 달라고 설정한 사람에게는 부드러운 스크롤을 끈다 */
